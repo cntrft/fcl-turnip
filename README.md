@@ -7,32 +7,33 @@
 
 ## Русский
 
-**FCL Turnip OneUI** добавляет в [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher) ещё один Vulkan-драйвер для Minecraft Java Edition на Android. Плагин содержит сборку Mesa Turnip от [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) для Samsung One UI.
+**FCL Turnip OneUI** — плагин с Vulkan-драйвером для Minecraft Java Edition на Android. Один APK подходит для [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher), [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher) и [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2). Плагин содержит сборку Mesa Turnip от [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) для Samsung One UI.
 
 Если с системным драйвером или встроенным Turnip игра вылетает, появляются графические ошибки или проседает FPS, можно попробовать другую версию драйвера на тех же настройках. Результат зависит от устройства и игры. Прирост FPS не гарантирован.
 
-Плагин работает внутри FCL. Системный драйвер остаётся на месте, root-права не нужны.
+Плагин работает внутри выбранного лаунчера. Системный драйвер остаётся на месте, root-права не нужны.
 
 ### Совместимость
 
 - **Устройство** — Samsung с One UI, 64-битным процессором ARM и графикой Qualcomm Adreno. Для Mali и Xclipse этот APK не подходит.
-- **Лаунчер** — FCL с поддержкой плагинов драйверов. Игра должна использовать Vulkan. Установка APK сама по себе не переключает OpenGL на Vulkan.
-- **Проверено** — на Galaxy S23 Ultra (Adreno 740) с FCL 1.3.5.3 и Turnip 27.0.0-R4 OneUI игра запустилась без видимых графических артефактов. Другие устройства и версии могут вести себя иначе.
+- **Лаунчер** — нужна версия с поддержкой плагинов драйверов FCL. Игра должна использовать Vulkan. Установка APK сама по себе не переключает OpenGL на Vulkan.
+- **FCL — проверено в игре** — на Galaxy S23 Ultra (Adreno 740) с FCL 1.3.5.3 и Turnip 27.0.0-R4 OneUI игра запустилась без видимых графических артефактов. Другие устройства и версии могут вести себя иначе.
+- **Zalith Launcher и Zalith Launcher 2** — оба поддерживают формат плагинов FCL. В Zalith драйвер появился в списке и доступен для выбора. Запуск Minecraft с ним в Zalith не проверяли.
 
 ### Установка
 
 1. Открой [последний выпуск](https://github.com/cntrft/fcl-turnip/releases/latest). В разделе **Assets** скачай файл `FCL-Turnip-…-OneUI.apk`. Архивы **Source code** содержат исходники.
-2. Установи APK на телефон. Полностью закрой FCL и открой его заново.
-3. В FCL открой **Настройки версии → Драйвер** для нужной версии Minecraft.
+2. Установи APK на телефон. Перезапусти выбранный лаунчер.
+3. В FCL открой **Настройки версии → Драйвер** для нужной версии Minecraft. В Zalith найди **Драйвер Vulkan** и отключи **Использовать системный драйвер Vulkan**, если этот параметр включён.
 4. Выбери **Turnip … OneUI (StevenMXZ)**. Убедись, что игра настроена на Vulkan, и запусти её.
 
 Если при открытии иконки плагина появляется только подсказка, всё в порядке. Драйвер выбирается в самом лаунчере.
 
 ### Обновление и откат
 
-Новые APK появляются в [Releases](https://github.com/cntrft/fcl-turnip/releases). Скачай нужную версию, установи её и выбери в FCL. На телефоне обновления устанавливаются вручную.
+Новые APK появляются в [Releases](https://github.com/cntrft/fcl-turnip/releases). Скачай нужную версию, установи её и выбери в лаунчере. На телефоне обновления устанавливаются вручную.
 
-Разные версии можно держать рядом. Если игра перестала запускаться, вернись в **Настройки версии → Драйвер** и выбери предыдущий или системный драйвер. Ненужный плагин можно удалить в настройках приложений Android.
+Разные версии можно держать рядом. Если игра перестала запускаться, открой настройки драйвера в лаунчере и выбери предыдущий или системный драйвер. Ненужный плагин можно удалить в настройках приложений Android.
 
 <details>
 <summary>Как собираются и проверяются APK</summary>
@@ -49,32 +50,33 @@
 
 ## English
 
-**FCL Turnip OneUI** adds another Vulkan driver to [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher) for Minecraft Java Edition on Android. The plugin packages [StevenMXZ’s](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) Samsung One UI build of Mesa Turnip.
+**FCL Turnip OneUI** is a Vulkan driver plugin for Minecraft Java Edition on Android. The same APK uses the driver plugin format supported by [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher), [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher) and [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2). The plugin packages [StevenMXZ’s](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) Samsung One UI build of Mesa Turnip.
 
 If you experience crashes, rendering glitches or frame drops with the system driver or FCL’s built-in Turnip, you can try another driver with the same game settings. Performance varies by device and game version. Higher FPS is not guaranteed.
 
-The plugin works inside FCL. Your system driver stays in place. No root access is required.
+The plugin works inside the selected launcher. Your system driver stays in place. No root access is required.
 
 ### Compatibility
 
 - **Device** — Samsung running One UI with a 64-bit ARM processor and a Qualcomm Adreno GPU. This APK does not support Mali or Xclipse GPUs.
-- **Launcher** — FCL with driver plugin support. The game must use Vulkan. Installing the APK alone does not switch the game from OpenGL to Vulkan.
-- **Tested setup** — Minecraft launched without visible rendering artifacts on a Galaxy S23 Ultra (Adreno 740) with FCL 1.3.5.3 and Turnip 27.0.0-R4 OneUI. Results may vary on other devices and versions.
+- **Launcher** — use a version that supports FCL driver plugins. The game must use Vulkan. Installing the APK alone does not switch the game from OpenGL to Vulkan.
+- **FCL — tested in game** — Minecraft launched without visible rendering artifacts on a Galaxy S23 Ultra (Adreno 740) with FCL 1.3.5.3 and Turnip 27.0.0-R4 OneUI. Results may vary on other devices and versions.
+- **Zalith Launcher and Zalith Launcher 2** both support the FCL driver plugin format. The driver appeared in Zalith’s list and was selectable. We have not tested Minecraft with this driver in Zalith.
 
 ### Installation
 
 1. Open the [latest release](https://github.com/cntrft/fcl-turnip/releases/latest). Under **Assets**, download `FCL-Turnip-…-OneUI.apk`. The **Source code** archives are for developers.
-2. Install the APK on your phone. Fully close FCL and reopen it.
-3. In FCL, open **Version Settings → Driver** for the Minecraft version you want to play.
+2. Install the APK on your phone. Restart your launcher.
+3. In FCL, open **Version Settings → Driver** for the Minecraft version you want to play. In Zalith, look for **Vulkan Driver** and turn off **Use system Vulkan driver** if enabled.
 4. Select **Turnip … OneUI (StevenMXZ)**. Make sure your game is configured to use Vulkan, then launch it.
 
-Opening the plugin icon only shows a short tip. This is expected. Select the driver inside FCL.
+Opening the plugin icon only shows a short tip. This is expected. Select the driver in your launcher.
 
 ### Updates and rollback
 
-New APKs appear under [Releases](https://github.com/cntrft/fcl-turnip/releases). Download the version you want, install it and select it in FCL. Updates on your phone are manual.
+New APKs appear under [Releases](https://github.com/cntrft/fcl-turnip/releases). Download the version you want, install it and select it in your launcher. Updates on your phone are manual.
 
-You can keep multiple versions installed side by side. If the game stops launching, go back to **Version Settings → Driver** and select an earlier version or the system driver. You can uninstall unused plugins in Android’s app settings.
+You can keep multiple versions installed side by side. If the game stops launching, open your launcher’s driver settings and select an earlier version or the system driver. You can uninstall unused plugins in Android’s app settings.
 
 <details>
 <summary>How APKs are built and verified</summary>
@@ -104,5 +106,6 @@ Run `bash build.sh` to build the 27.0.0-R4 reference version locally. Requiremen
 - [Mesa Turnip](https://gitlab.freedesktop.org/mesa/mesa) — драйвер Vulkan / Vulkan driver
 - [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers) — сборки OneUI / OneUI builds
 - [FCL Team](https://github.com/FCL-Team/FCLDriverPlugin) — формат плагина / plugin format
+- [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/plugins/driver/DriverPluginManager.kt) · [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2/blob/3eadf0feb7c445c30893d06c9e8be268983d5d40/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/plugin/driver/DriverPluginManager.kt) — поддержка плагинов / plugin support
 
 Независимый проект сообщества. / Unofficial community project.
