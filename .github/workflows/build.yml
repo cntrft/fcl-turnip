@@ -1,18 +1,67 @@
 name: FCL Turnip OneUI
-on: [push, workflow_dispatch]
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.sh, detect.py, .github/workflows/build.yml]
+concurrency: oneui-release
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: check
+        name: Find latest stable OneUI archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api 'repos/StevenMXZ/Adreno-Tools-Drivers/releases?per_page=100' > upstream.json
+          python3 detect.py upstream.json > selected
+          cat selected >> "$GITHUB_OUTPUT"
+          tag=$(sed -n 's/^tag=//p' selected)
+          gh release list --limit 1000 --json tagName --jq '.[].tagName' > tags
+          if grep -Fxq "$tag" tags; then
+            echo "Already published $tag" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: android-actions/setup-android@v3
+        if: steps.check.outputs.new
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
-      - run: bash build.sh
+      - name: Build and verify APK
+        if: steps.check.outputs.new
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+          PACKAGE: ${{ steps.check.outputs.package }}
+          DIGEST: ${{ steps.check.outputs.digest }}
+          URL: ${{ steps.check.outputs.url }}
+        run: bash build.sh
       - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.new
         with:
           name: FCL-Turnip-OneUI
           path: '*.apk'
           if-no-files-found: error
+      - name: Publish and verify release
+        if: steps.check.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.check.outputs.version }}
+          TAG: ${{ steps.check.outputs.tag }}
+          URL: ${{ steps.check.outputs.url }}
+          DIGEST: ${{ steps.check.outputs.digest }}
+        run: |
+          apk="FCL-Turnip-$VERSION-OneUI.apk"
+          echo "Неофициальный плагин для FCL. Установи APK, перезапусти FCL и выбери Turnip $VERSION OneUI (StevenMXZ). Каждая версия устанавливается отдельно. На телефоне автоматически не тестировалась." > notes
+          printf '\n[Исходный архив StevenMXZ](%s)\n\nSHA-256 ZIP: %s\n\nSHA-256 APK: %s\n' "$URL" "$DIGEST" "$(sha256sum "$apk" | cut -d' ' -f1)" >> notes
+          gh release create "$TAG" "$apk" --target "$GITHUB_SHA" --title "FCL Turnip $VERSION OneUI" --notes-file notes
+          gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$apk"
