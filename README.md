@@ -35,7 +35,7 @@
 <details>
 <summary>Как собираются и проверяются APK</summary>
 
-Каждые 6 часов GitHub Actions ищет среди 100 последних релизов StevenMXZ самый свежий выпуск с архивом Turnip OneUI. Черновики и предварительные релизы пропускаются. Если этот архив уже опубликован, повторной сборки не будет.
+Раз в сутки в 06:17 UTC GitHub Actions ищет среди 100 последних релизов StevenMXZ самый свежий выпуск с архивом Turnip OneUI. Черновики и предварительные релизы пропускаются. Если этот архив уже опубликован, повторной сборки не будет.
 
 Сборка проверяет SHA-256 архива по данным GitHub, метаданные, архитектуру AArch64, подпись APK и побайтовое совпадение библиотеки с оригиналом. Автоматические проверки не включают запуск Minecraft.
 
@@ -77,7 +77,7 @@ You can keep multiple versions installed side by side. If the game stops launchi
 <details>
 <summary>How APKs are built and verified</summary>
 
-Every 6 hours, GitHub Actions checks StevenMXZ’s 100 most recent releases for the newest one containing a Turnip OneUI archive. It skips drafts and prereleases. Archives already published here are skipped.
+Once a day at 06:17 UTC, GitHub Actions checks StevenMXZ’s 100 most recent releases for the newest one containing a Turnip OneUI archive. It skips drafts and prereleases. Archives already published here are skipped.
 
 The build checks the archive’s SHA-256 against GitHub’s digest, validates metadata and AArch64 architecture, verifies the APK signature and compares the packaged library byte for byte with the original. Automated checks do not launch Minecraft.
 
@@ -91,6 +91,8 @@ Run `bash build.sh` to build the 27.0.0-R4 reference version locally. Requiremen
 
 **Авторы и исходники / Credits and sources**
 
+- [cntrft](https://github.com/cntrft) — идея проекта и тестирование на устройстве / project concept and on-device testing
+- [ChatGPT](https://chatgpt.com/) (OpenAI) — разработка плагина FCL и автоматизация сборки и публикации / FCL plugin development and release automation
 - [Mesa Turnip](https://gitlab.freedesktop.org/mesa/mesa) — драйвер Vulkan / Vulkan driver
 - [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers) — сборки OneUI / OneUI builds
 - [FCL Team](https://github.com/FCL-Team/FCLDriverPlugin) — формат плагина / plugin format
