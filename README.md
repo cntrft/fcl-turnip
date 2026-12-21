@@ -1,19 +1,98 @@
 # FCL Turnip OneUI
 
-[Скачать APK из последнего выпуска](https://github.com/cntrft/fcl-turnip/releases/latest) · [Все версии](https://github.com/cntrft/fcl-turnip/releases)
+[Русский](#русский) · [English](#english)  
+[**Скачать APK / Download APK**](https://github.com/cntrft/fcl-turnip/releases/latest) · [Все версии / All releases](https://github.com/cntrft/fcl-turnip/releases)
 
-Неофициальная упаковка драйверов [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) для Adreno arm64 по [формату FCL](https://github.com/FCL-Team/FCLDriverPlugin).
+## Русский
 
-1. В Assets скачай файл с расширением APK и установи его.
-2. Полностью перезапусти FCL. В настройках версии выбери нужный Turnip OneUI (StevenMXZ) для Vulkan.
-3. Для отката выбери старую версию или системный драйвер.
+**FCL Turnip OneUI** добавляет в [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher) ещё один Vulkan-драйвер для Minecraft Java Edition на Android. Плагин содержит сборку Mesa Turnip от [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) для Samsung One UI.
 
-Каждый архив получает отдельный пакет Android и временную подпись. Новые версии устанавливаются рядом со старыми. Лишние плагины можно удалить через настройки Android. При переходе с первой ручной сборки R4 возможны два одинаковых названия в FCL.
+Если с системным драйвером или встроенным Turnip игра вылетает, появляются графические ошибки или проседает FPS, можно попробовать другую версию драйвера на тех же настройках. Результат зависит от устройства и игры. Прирост FPS не гарантирован.
 
-## Обновления
+Плагин работает внутри FCL. Системный драйвер остаётся на месте, root-права не нужны.
 
-GitHub Actions каждые 6 часов ищет самый свежий стабильный выпуск с архивом Turnip OneUI среди 100 последних релизов. Ручная проверка доступна через Actions → FCL Turnip OneUI → Run workflow. Уже опубликованный тег пропускается. Если между проверками появится несколько выпусков, выбирается последний.
+### Совместимость
 
-Перед публикацией проверяются SHA-256 архива по данным GitHub, метаданные, архитектура AArch64, подпись APK и совпадение библиотеки с оригиналом. Это не проверка работы в игре. Если изменится формат архива или имени, проверь detect.py и build.sh.
+- **Устройство** — Samsung с One UI, 64-битным процессором ARM и графикой Qualcomm Adreno. Для Mali и Xclipse этот APK не подходит.
+- **Лаунчер** — FCL с поддержкой плагинов драйверов. Игра должна использовать Vulkan. Установка APK сама по себе не переключает OpenGL на Vulkan.
+- **Проверено** — на Galaxy S23 Ultra (Adreno 740) с FCL 1.3.5.3 и Turnip 27.0.0-R4 OneUI игра запустилась без видимых графических артефактов. Другие устройства и версии могут вести себя иначе.
 
-Локальный запуск bash build.sh без параметров собирает контрольную версию 27.0.0-R4. Нужны Android SDK 35, Build Tools 35.0.0, JDK, jq, binutils, zip, unzip и curl.
+### Установка
+
+1. Открой [последний выпуск](https://github.com/cntrft/fcl-turnip/releases/latest). В разделе **Assets** скачай файл `FCL-Turnip-…-OneUI.apk`. Архивы **Source code** содержат исходники.
+2. Установи APK на телефон. Полностью закрой FCL и открой его заново.
+3. В FCL открой **Настройки версии → Драйвер** для нужной версии Minecraft.
+4. Выбери **Turnip … OneUI (StevenMXZ)**. Убедись, что игра настроена на Vulkan, и запусти её.
+
+Если при открытии иконки плагина появляется только подсказка, всё в порядке. Драйвер выбирается в самом лаунчере.
+
+### Обновление и откат
+
+Новые APK появляются в [Releases](https://github.com/cntrft/fcl-turnip/releases). Скачай нужную версию, установи её и выбери в FCL. На телефоне обновления устанавливаются вручную.
+
+Разные версии можно держать рядом. Если игра перестала запускаться, вернись в **Настройки версии → Драйвер** и выбери предыдущий или системный драйвер. Ненужный плагин можно удалить в настройках приложений Android.
+
+<details>
+<summary>Как собираются и проверяются APK</summary>
+
+Каждые 6 часов GitHub Actions ищет среди 100 последних релизов StevenMXZ самый свежий выпуск с архивом Turnip OneUI. Черновики и предварительные релизы пропускаются. Если этот архив уже опубликован, повторной сборки не будет.
+
+Сборка проверяет SHA-256 архива по данным GitHub, метаданные, архитектуру AArch64, подпись APK и побайтовое совпадение библиотеки с оригиналом. Автоматические проверки не включают запуск Minecraft.
+
+У каждого исходного архива свой идентификатор пакета. Для каждой сборки создаётся временный ключ подписи. Если устанавливаешь заново собранный APK с тем же идентификатором, сначала удали старую копию плагина.
+
+Для локальной сборки контрольной версии 27.0.0-R4 запусти `bash build.sh`. Нужны Android SDK 35, Build Tools 35.0.0, JDK, jq, binutils, zip, unzip и curl.
+
+</details>
+
+## English
+
+**FCL Turnip OneUI** adds another Vulkan driver to [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher) for Minecraft Java Edition on Android. The plugin packages [StevenMXZ’s](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) Samsung One UI build of Mesa Turnip.
+
+If you experience crashes, rendering glitches or frame drops with the system driver or FCL’s built-in Turnip, you can try another driver with the same game settings. Performance varies by device and game version. Higher FPS is not guaranteed.
+
+The plugin works inside FCL. Your system driver stays in place. No root access is required.
+
+### Compatibility
+
+- **Device** — Samsung running One UI with a 64-bit ARM processor and a Qualcomm Adreno GPU. This APK does not support Mali or Xclipse GPUs.
+- **Launcher** — FCL with driver plugin support. The game must use Vulkan. Installing the APK alone does not switch the game from OpenGL to Vulkan.
+- **Tested setup** — Minecraft launched without visible rendering artifacts on a Galaxy S23 Ultra (Adreno 740) with FCL 1.3.5.3 and Turnip 27.0.0-R4 OneUI. Results may vary on other devices and versions.
+
+### Installation
+
+1. Open the [latest release](https://github.com/cntrft/fcl-turnip/releases/latest). Under **Assets**, download `FCL-Turnip-…-OneUI.apk`. The **Source code** archives are for developers.
+2. Install the APK on your phone. Fully close FCL and reopen it.
+3. In FCL, open **Version Settings → Driver** for the Minecraft version you want to play.
+4. Select **Turnip … OneUI (StevenMXZ)**. Make sure your game is configured to use Vulkan, then launch it.
+
+Opening the plugin icon only shows a short tip. This is expected. Select the driver inside FCL.
+
+### Updates and rollback
+
+New APKs appear under [Releases](https://github.com/cntrft/fcl-turnip/releases). Download the version you want, install it and select it in FCL. Updates on your phone are manual.
+
+You can keep multiple versions installed side by side. If the game stops launching, go back to **Version Settings → Driver** and select an earlier version or the system driver. You can uninstall unused plugins in Android’s app settings.
+
+<details>
+<summary>How APKs are built and verified</summary>
+
+Every 6 hours, GitHub Actions checks StevenMXZ’s 100 most recent releases for the newest one containing a Turnip OneUI archive. It skips drafts and prereleases. Archives already published here are skipped.
+
+The build checks the archive’s SHA-256 against GitHub’s digest, validates metadata and AArch64 architecture, verifies the APK signature and compares the packaged library byte for byte with the original. Automated checks do not launch Minecraft.
+
+Each upstream archive gets its own Android package ID. Each build uses a temporary signing key. To install a rebuilt APK with the same package ID, uninstall the previous copy of that plugin first.
+
+Run `bash build.sh` to build the 27.0.0-R4 reference version locally. Requirements include Android SDK 35, Build Tools 35.0.0, JDK, jq, binutils, zip, unzip and curl.
+
+</details>
+
+---
+
+**Авторы и исходники / Credits and sources**
+
+- [Mesa Turnip](https://gitlab.freedesktop.org/mesa/mesa) — драйвер Vulkan / Vulkan driver
+- [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers) — сборки OneUI / OneUI builds
+- [FCL Team](https://github.com/FCL-Team/FCLDriverPlugin) — формат плагина / plugin format
+
+Независимый проект сообщества. / Unofficial community project.
