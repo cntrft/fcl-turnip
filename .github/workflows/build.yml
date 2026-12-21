@@ -75,3 +75,60 @@ jobs:
           echo "MIT covers the plugin and build scripts only. Driver notices are in assets/licenses/ and attached below. / MIT относится к коду плагина и сборки. Уведомления о драйвере приложены отдельно и включены в APK." >> notes
           gh release create "$TAG" "$apk" LICENSE THIRD_PARTY_NOTICES.md mesa.txt --target "$GITHUB_SHA" --title "FCL Turnip $VERSION $VARIANT" --notes-file notes
           gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$apk"
+  downloads:
+    needs: apk
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sync README with published APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, json, os, re, subprocess
+
+          def api(path, *args, data=None):
+              return json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", *args],
+                  input=data))
+
+          releases = api("releases?per_page=100", "--paginate", "--slurp")
+          latest = {}
+          for page in releases:
+              for release in page:
+                  if release["draft"] or release["prerelease"]:
+                      continue
+                  tag = release["tag_name"]
+                  if not re.fullmatch(r"(oneui|standard)-\d+\.\d+\.\d+-R\d+-\d+-notices", tag):
+                      continue
+                  variant = "OneUI" if tag.startswith("oneui-") else "Standard"
+                  version = tag.split("-", 1)[1].rsplit("-", 2)[0]
+                  name = f"FCL-Turnip-{version}-{variant}.apk"
+                  for asset in release["assets"]:
+                      if asset["name"] == name and asset["state"] == "uploaded" and asset["size"] > 0:
+                          row = (release["published_at"], version, release["html_url"], asset["browser_download_url"])
+                          latest[variant] = max(latest.get(variant, row), row)
+
+          start, end = "<!-- drivers:start -->", "<!-- drivers:end -->"
+          rows = [start, "| Драйвер / Driver | Версия / Version | Скачать / Download |", "| --- | --- | --- |"]
+          for variant in ("Standard", "OneUI"):
+              date, version, url, apk = latest[variant]
+              rows.append(f"| {variant} | [{version}]({url}) | [APK]({apk}) |")
+          rows.append(end)
+          block = "\n".join(rows)
+          file = api("contents/README.md?ref=main")
+          old = base64.b64decode(file["content"]).decode()
+          if old.count(start) == old.count(end) == 1 and old.index(start) < old.index(end):
+              new = old[:old.index(start)] + block + old[old.index(end)+len(end):]
+          elif start not in old and end not in old and old.count("\n## Русский\n") == 1:
+              new = old.replace("\n## Русский\n", "\n" + block + "\n\n## Русский\n")
+          else:
+              raise SystemExit("Check README table markers")
+          if new != old:
+              payload = dict(branch="main", sha=file["sha"], message="Update published Turnip APK links",
+                             content=base64.b64encode(new.encode()).decode())
+              api("contents/README.md", "--method", "PUT", "--input", "-", data=json.dumps(payload).encode())
+              print("Updated driver table")
+          else:
+              print("Driver table already current")
