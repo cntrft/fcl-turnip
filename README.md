@@ -7,7 +7,7 @@
 
 ## Русский
 
-**FCL Turnip** — плагин с Vulkan-драйвером для Minecraft Java Edition на Android. Оба варианта APK используют формат плагинов для [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher), [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher) и [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2). Плагин содержит сборку Mesa Turnip от [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases).
+**FCL Turnip** — плагин с Vulkan-драйвером для Minecraft Java Edition на Android. Оба варианта APK используют формат плагинов для [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher) и [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher2). Плагин содержит сборку Mesa Turnip от [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases).
 
 ### Какой APK выбрать
 
@@ -25,7 +25,7 @@
 - **Устройство** — Android с 64-битным процессором ARM и совместимым GPU Qualcomm Adreno. Для Mali и Xclipse этот APK не подходит.
 - **Лаунчер** — нужна версия с поддержкой плагинов драйверов FCL. Игра должна использовать Vulkan. Установка APK сама по себе не переключает OpenGL на Vulkan.
 - **FCL — проверено в игре** — на Galaxy S23 Ultra (Adreno 740) с FCL 1.3.5.3 и Turnip 27.0.0-R4 OneUI игра запустилась без видимых графических артефактов. Другие устройства и версии могут вести себя иначе.
-- **Zalith Launcher и Zalith Launcher 2** — оба поддерживают формат плагинов FCL. В Zalith драйвер появился в списке и доступен для выбора. Запуск Minecraft с ним в Zalith не проверяли.
+- **Zalith Launcher** поддерживает формат плагинов FCL. В Zalith драйвер появился в списке и доступен для выбора. Запуск Minecraft с ним в Zalith не проверяли.
 
 ### Установка
 
@@ -57,7 +57,7 @@
 
 ## English
 
-**FCL Turnip** is a Vulkan driver plugin for Minecraft Java Edition on Android. Each APK uses the driver plugin format supported by [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher), [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher) and [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2). The plugin packages [StevenMXZ’s](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) builds of Mesa Turnip.
+**FCL Turnip** is a Vulkan driver plugin for Minecraft Java Edition on Android. Each APK uses the driver plugin format supported by [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher) and [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher2). The plugin packages [StevenMXZ’s](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases) builds of Mesa Turnip.
 
 ### Which APK should I download?
 
@@ -75,7 +75,7 @@ The plugin works inside the selected launcher. Your system driver stays in place
 - **Device** — Android with a 64-bit ARM processor and a compatible Qualcomm Adreno GPU. This APK does not support Mali or Xclipse GPUs.
 - **Launcher** — use a version that supports FCL driver plugins. The game must use Vulkan. Installing the APK alone does not switch the game from OpenGL to Vulkan.
 - **FCL — tested in game** — Minecraft launched without visible rendering artifacts on a Galaxy S23 Ultra (Adreno 740) with FCL 1.3.5.3 and Turnip 27.0.0-R4 OneUI. Results may vary on other devices and versions.
-- **Zalith Launcher and Zalith Launcher 2** both support the FCL driver plugin format. The driver appeared in Zalith’s list and was selectable. We have not tested Minecraft with this driver in Zalith.
+- **Zalith Launcher** supports the FCL driver plugin format. The driver appeared in Zalith’s list and was selectable. We have not tested Minecraft with this driver in Zalith.
 
 ### Installation
 
@@ -120,6 +120,6 @@ Run `bash build.sh` to build the 27.0.0-R4 OneUI reference version locally. Requ
 - [Mesa Turnip](https://gitlab.freedesktop.org/mesa/mesa) — драйвер Vulkan / Vulkan driver
 - [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers) — сборки Turnip / Turnip builds
 - [FCL Team](https://github.com/FCL-Team/FCLDriverPlugin) — формат плагина / plugin format
-- [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/plugins/driver/DriverPluginManager.kt) · [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2/blob/3eadf0feb7c445c30893d06c9e8be268983d5d40/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/plugin/driver/DriverPluginManager.kt) — поддержка плагинов / plugin support
+- [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher2/blob/3eadf0feb7c445c30893d06c9e8be268983d5d40/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/plugin/driver/DriverPluginManager.kt) — поддержка плагинов / plugin support
 
 Независимый проект сообщества. / Unofficial community project.
