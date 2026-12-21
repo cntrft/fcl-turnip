@@ -1,5 +1,7 @@
 # FCL Turnip OneUI
 
+[![Plugin code license: MIT](https://img.shields.io/badge/plugin_code-MIT-blue.svg)](LICENSE)
+
 [Русский](#русский) · [English](#english)  
 [**Скачать APK / Download APK**](https://github.com/cntrft/fcl-turnip/releases/latest) · [Все версии / All releases](https://github.com/cntrft/fcl-turnip/releases)
 
@@ -41,7 +43,7 @@
 
 У каждого исходного архива свой идентификатор пакета. Для каждой сборки создаётся временный ключ подписи. Если устанавливаешь заново собранный APK с тем же идентификатором, сначала удали старую копию плагина.
 
-Для локальной сборки контрольной версии 27.0.0-R4 запусти `bash build.sh`. Нужны Android SDK 35, Build Tools 35.0.0, JDK, jq, binutils, zip, unzip и curl.
+Для локальной сборки контрольной версии 27.0.0-R4 запусти `bash build.sh`. Нужны Android SDK 35, Build Tools 35.0.0, JDK, Python 3, jq, binutils, zip, unzip и curl.
 
 </details>
 
@@ -83,11 +85,17 @@ The build checks the archive’s SHA-256 against GitHub’s digest, validates me
 
 Each upstream archive gets its own Android package ID. Each build uses a temporary signing key. To install a rebuilt APK with the same package ID, uninstall the previous copy of that plugin first.
 
-Run `bash build.sh` to build the 27.0.0-R4 reference version locally. Requirements include Android SDK 35, Build Tools 35.0.0, JDK, jq, binutils, zip, unzip and curl.
+Run `bash build.sh` to build the 27.0.0-R4 reference version locally. Requirements include Android SDK 35, Build Tools 35.0.0, JDK, Python 3, jq, binutils, zip, unzip and curl.
 
 </details>
 
 ---
+
+## Лицензия / License
+
+[MIT](LICENSE) распространяется на код плагина и автоматизацию сборки. У драйвера Mesa Turnip свои условия. См. [уведомления о сторонних компонентах](THIRD_PARTY_NOTICES.md). В новых APK тексты лицензий и сведения об исходниках находятся в `assets/licenses/`.
+
+[MIT](LICENSE) covers the plugin code and build automation. Mesa Turnip retains its own terms. See [third-party notices](THIRD_PARTY_NOTICES.md). New APKs include license texts and source information under `assets/licenses/`.
 
 **Авторы и исходники / Credits and sources**
 

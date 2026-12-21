@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.sh, detect.py, .github/workflows/build.yml]
+    paths: [build.sh, detect.py, notices.py, LICENSE, THIRD_PARTY_NOTICES.md, .github/workflows/build.yml]
 concurrency: oneui-release
 permissions:
   contents: write
@@ -25,6 +25,7 @@ jobs:
         run: |
           gh api 'repos/StevenMXZ/Adreno-Tools-Drivers/releases?per_page=100' > upstream.json
           python3 detect.py upstream.json > selected
+          sed -i 's/^tag=.*/&-notices/' selected
           cat selected >> "$GITHUB_OUTPUT"
           tag=$(sed -n 's/^tag=//p' selected)
           gh release list --limit 1000 --json tagName --jq '.[].tagName' > tags
@@ -63,5 +64,7 @@ jobs:
           apk="FCL-Turnip-$VERSION-OneUI.apk"
           echo "Неофициальный плагин для FCL. Установи APK, перезапусти FCL и выбери Turnip $VERSION OneUI (StevenMXZ). Каждая версия устанавливается отдельно. На телефоне автоматически не тестировалась." > notes
           printf '\n[Исходный архив StevenMXZ](%s)\n\nSHA-256 ZIP: %s\n\nSHA-256 APK: %s\n' "$URL" "$DIGEST" "$(sha256sum "$apk" | cut -d' ' -f1)" >> notes
-          gh release create "$TAG" "$apk" --target "$GITHUB_SHA" --title "FCL Turnip $VERSION OneUI" --notes-file notes
+          echo >> notes
+          echo "MIT covers the plugin and build scripts only. Driver notices are in assets/licenses/ and attached below. / MIT относится к коду плагина и сборки. Уведомления о драйвере приложены отдельно и включены в APK." >> notes
+          gh release create "$TAG" "$apk" LICENSE THIRD_PARTY_NOTICES.md mesa.txt --target "$GITHUB_SHA" --title "FCL Turnip $VERSION OneUI" --notes-file notes
           gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$apk"

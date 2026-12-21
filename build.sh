@@ -16,6 +16,13 @@ mkdir -p lib/arm64-v8a
 lib=lib/arm64-v8a/libvulkan_freedreno.so
 unzip -p driver.zip libvulkan_freedreno.so > "$lib"
 readelf -h "$lib" | grep AArch64
+mkdir -p assets/licenses
+cp "$out/LICENSE" "$out/THIRD_PARTY_NOTICES.md" assets/licenses/
+unzip -p driver.zip meta.json > assets/licenses/upstream-meta.json
+rev=$(python3 "$out/notices.py")
+curl -fsSL --retry 2 "https://gitlab.freedesktop.org/mesa/mesa/-/archive/$rev/mesa-$rev.tar.gz" -o mesa.tar.gz ||
+  curl -fsSL --retry 2 "https://codeload.github.com/chaotic-cx/mesa-mirror/tar.gz/$rev" -o mesa.tar.gz
+python3 "$out/notices.py" mesa.tar.gz
 cat >AndroidManifest.xml <<XML
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.cntrft.fcl.turnip.$package" android:versionCode="1" android:versionName="$version">
 <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
@@ -42,11 +49,16 @@ JAVA
 javac --release 8 -encoding UTF-8 -cp "$jar" Main.java
 d8 --min-api 28 --lib "$jar" Main.class
 aapt2 link -I "$jar" --manifest AndroidManifest.xml -o base.apk
-zip -q base.apk classes.dex "$lib"
+zip -q base.apk classes.dex "$lib" assets/licenses/*
 zipalign -f 4 base.apk aligned.apk
 keytool -genkeypair -keystore test.jks -alias test -storepass android -keypass android -keyalg RSA -keysize 3072 -validity 3650 -dname "CN=FCL local test"
 apk="$out/FCL-Turnip-$version-OneUI.apk"
 apksigner sign --ks test.jks --ks-pass pass:android --out "$apk" aligned.apk
 apksigner verify --verbose "$apk"
 unzip -p "$apk" "$lib" | cmp - "$lib"
+for notice in assets/licenses/*; do
+    test -s "$notice"
+    unzip -p "$apk" "$notice" | cmp - "$notice"
+done
+cp assets/licenses/mesa.txt "$out/mesa.txt"
 aapt2 dump badging "$apk" | grep -E 'package:|native-code|launchable'
