@@ -5,6 +5,13 @@
 [Русский](#русский) · [English](#english)  
 [**Standard**](https://github.com/cntrft/fcl-turnip/releases?q=Standard) · [**Samsung OneUI**](https://github.com/cntrft/fcl-turnip/releases?q=OneUI) · [Все версии / All releases](https://github.com/cntrft/fcl-turnip/releases)
 
+<!-- drivers:start -->
+| Драйвер / Driver | Версия / Version | Скачать / Download |
+| --- | --- | --- |
+| Standard | [27.0.0-R4](https://github.com/cntrft/fcl-turnip/releases/tag/standard-27.0.0-R4-873547897-notices) | [APK](https://github.com/cntrft/fcl-turnip/releases/download/standard-27.0.0-R4-873547897-notices/FCL-Turnip-27.0.0-R4-Standard.apk) |
+| OneUI | [27.0.0-R4](https://github.com/cntrft/fcl-turnip/releases/tag/oneui-27.0.0-R4-873547998-notices) | [APK](https://github.com/cntrft/fcl-turnip/releases/download/oneui-27.0.0-R4-873547998-notices/FCL-Turnip-27.0.0-R4-OneUI.apk) |
+<!-- drivers:end -->
+
 ## Русский
 
 **FCL Turnip** — плагин с Vulkan-драйвером для Minecraft Java Edition на Android. Оба варианта APK используют формат плагинов для [Fold Craft Launcher (FCL)](https://github.com/FCL-Team/FoldCraftLauncher) и [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher2). Плагин содержит сборку Mesa Turnip от [StevenMXZ](https://github.com/StevenMXZ/Adreno-Tools-Drivers/releases).
