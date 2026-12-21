@@ -6,6 +6,14 @@ out=$PWD
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
+variant=${VARIANT:-OneUI}
+case "$variant" in
+    Standard)
+        : "${URL:?Standard archive required}" "${DIGEST:?}" "${PACKAGE:?}" "${VERSION:?}"
+        ;;
+    OneUI) ;;
+    *) exit 1 ;;
+esac
 version=${VERSION:-27.0.0-R4}
 package=${PACKAGE:-a873547998}
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-R[0-9]+$ && $package =~ ^a[0-9]+$ ]]
@@ -26,12 +34,12 @@ python3 "$out/notices.py" mesa.tar.gz
 cat >AndroidManifest.xml <<XML
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.cntrft.fcl.turnip.$package" android:versionCode="1" android:versionName="$version">
 <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
-<application android:label="FCL Turnip $version OneUI" android:extractNativeLibs="true" android:allowBackup="false">
+<application android:label="FCL Turnip $version $variant" android:extractNativeLibs="true" android:allowBackup="false">
 <activity android:name=".Main" android:exported="true" android:theme="@android:style/Theme.NoDisplay">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
 </activity>
 <meta-data android:name="fclPlugin" android:value="true"/>
-<meta-data android:name="driver" android:value="Turnip $version OneUI (StevenMXZ)"/>
+<meta-data android:name="driver" android:value="Turnip $version $variant (StevenMXZ)"/>
 <meta-data android:name="driver_lib" android:value="libvulkan_freedreno.so"/>
 <meta-data android:name="driver_gpu" android:value="adreno"/>
 </application></manifest>
@@ -41,7 +49,7 @@ package io.github.cntrft.fcl.turnip.$package;
 public class Main extends android.app.Activity {
     public void onCreate(android.os.Bundle state) {
         super.onCreate(state);
-        android.widget.Toast.makeText(this, "FCL → Настройки версии → Драйвер → Turnip $version OneUI (StevenMXZ)", 1).show();
+        android.widget.Toast.makeText(this, "FCL / Zalith → Vulkan → Turnip $version $variant (StevenMXZ)", 1).show();
         finish();
     }
 }
@@ -52,7 +60,7 @@ aapt2 link -I "$jar" --manifest AndroidManifest.xml -o base.apk
 zip -q base.apk classes.dex "$lib" assets/licenses/*
 zipalign -f 4 base.apk aligned.apk
 keytool -genkeypair -keystore test.jks -alias test -storepass android -keypass android -keyalg RSA -keysize 3072 -validity 3650 -dname "CN=FCL local test"
-apk="$out/FCL-Turnip-$version-OneUI.apk"
+apk="$out/FCL-Turnip-$version-$variant.apk"
 apksigner sign --ks test.jks --ks-pass pass:android --out "$apk" aligned.apk
 apksigner verify --verbose "$apk"
 unzip -p "$apk" "$lib" | cmp - "$lib"

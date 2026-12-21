@@ -1,4 +1,4 @@
-name: FCL Turnip OneUI
+name: FCL Turnip
 on:
   schedule:
     - cron: '17 6 * * *'
@@ -12,6 +12,12 @@ permissions:
 jobs:
   apk:
     if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [OneUI, Standard]
+    env:
+      VARIANT: ${{ matrix.variant }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -19,12 +25,12 @@ jobs:
         with:
           persist-credentials: false
       - id: check
-        name: Find latest stable OneUI archive
+        name: Find latest stable ${{ matrix.variant }} archive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api 'repos/StevenMXZ/Adreno-Tools-Drivers/releases?per_page=100' > upstream.json
-          python3 detect.py upstream.json > selected
+          python3 detect.py upstream.json "$VARIANT" > selected
           sed -i 's/^tag=.*/&-notices/' selected
           cat selected >> "$GITHUB_OUTPUT"
           tag=$(sed -n 's/^tag=//p' selected)
@@ -49,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.check.outputs.new
         with:
-          name: FCL-Turnip-OneUI
+          name: FCL-Turnip-${{ matrix.variant }}
           path: '*.apk'
           if-no-files-found: error
       - name: Publish and verify release
@@ -61,10 +67,11 @@ jobs:
           URL: ${{ steps.check.outputs.url }}
           DIGEST: ${{ steps.check.outputs.digest }}
         run: |
-          apk="FCL-Turnip-$VERSION-OneUI.apk"
-          echo "Неофициальный плагин для FCL. Установи APK, перезапусти FCL и выбери Turnip $VERSION OneUI (StevenMXZ). Каждая версия устанавливается отдельно. На телефоне автоматически не тестировалась." > notes
+          apk="FCL-Turnip-$VERSION-$VARIANT.apk"
+          echo "Неофициальный плагин для FCL и Zalith. Установи APK, перезапусти лаунчер и выбери Turnip $VERSION $VARIANT (StevenMXZ). Каждая версия устанавливается отдельно. На телефоне автоматически не тестировалась." > notes
+          echo "Install the APK, restart FCL or Zalith and select Turnip $VERSION $VARIANT (StevenMXZ). Use OneUI for Samsung One UI. Standard is the regular build." >> notes
           printf '\n[Исходный архив StevenMXZ](%s)\n\nSHA-256 ZIP: %s\n\nSHA-256 APK: %s\n' "$URL" "$DIGEST" "$(sha256sum "$apk" | cut -d' ' -f1)" >> notes
           echo >> notes
           echo "MIT covers the plugin and build scripts only. Driver notices are in assets/licenses/ and attached below. / MIT относится к коду плагина и сборки. Уведомления о драйвере приложены отдельно и включены в APK." >> notes
-          gh release create "$TAG" "$apk" LICENSE THIRD_PARTY_NOTICES.md mesa.txt --target "$GITHUB_SHA" --title "FCL Turnip $VERSION OneUI" --notes-file notes
+          gh release create "$TAG" "$apk" LICENSE THIRD_PARTY_NOTICES.md mesa.txt --target "$GITHUB_SHA" --title "FCL Turnip $VERSION $VARIANT" --notes-file notes
           gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$apk"
