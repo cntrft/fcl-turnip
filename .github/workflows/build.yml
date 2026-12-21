@@ -1,0 +1,16 @@
+name: FCL Turnip OneUI
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FCL-Turnip-OneUI
+          path: '*.apk'
+          if-no-files-found: error
